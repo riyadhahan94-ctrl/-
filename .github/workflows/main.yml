@@ -1,0 +1,78 @@
+package com.srhabib.editor
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            SRHabibApp()
+        }
+    }
+}
+
+@Composable
+fun SRHabibApp() {
+    Column(
+        modifier = Modifier.fillMaxSize().background(Color(0xFF121212))
+    ) {
+        // TOP BAR
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                "SR HABIB",
+                color = Color.White,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(modifier = Modifier.weight(1f))
+            Button(onClick = {}) { Text("Export") }
+        }
+
+        // PREVIEW
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
+                .padding(12.dp)
+                .background(Color.Black, RoundedCornerShape(12.dp)),
+            contentAlignment = Alignment.Center
+        ) {
+            Text("SR HABIB - Preview", color = Color.Gray, fontSize = 18.sp)
+        }
+
+        // TOOLS
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(8.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly
+        ) {
+            Button(onClick = {}) { Text("Video") }
+            Button(onClick = {}) { Text("Text") }
+            Button(onClick = {}) { Text("Effect") }
+            Button(onClick = {}) { Text("Audio") }
+        }
+
+        // TIMELINE
+        Column(modifier = Modifier.padding(12.dp)) {
+            Text("V1  VIDEO  ████████", color = Color.Cyan)
+            Text("T1  TEXT   ███ SR HABIB", color = Color.Yellow)
+            Text("A1  AUDIO  ██████", color = Color.Green)
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+    }
+}
